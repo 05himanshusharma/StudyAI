@@ -1,0 +1,26 @@
+# Virtual environment
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Vector database
+chroma_db/
+
+# SQLite database
+chat_history.db
+chat_history.db-*
+
+# Uploaded documents
+uploads/
+*.pdf
+
+# Local editor settings
+.vscode/
+check_models.py

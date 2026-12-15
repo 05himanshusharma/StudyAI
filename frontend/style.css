@@ -1,0 +1,472 @@
+:root {
+    --primary-color: #6366f1;
+    --background-color: #0b1120;
+    --card-color: #1e293b;
+    --sidebar-color: #111827;
+    --text-color: #ffffff;
+    --secondary-text: #94a3b8;
+    --border-color: #334155;
+}
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 25px;
+}
+
+h1 {
+    color: #2563eb;
+    text-align: center;
+}
+
+h2 {
+    color: #334155;
+}
+
+button {
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+input, select, textarea {
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+#answerBox, #summaryBox, #mcqBox, #historyBox {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 15px;
+    white-space: pre-wrap;
+}
+.feature-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+}
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    max-width: 1400px;
+}
+
+.app-header {
+    background-color: var(--sidebar-color);
+    color: var(--text-color);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.app-header h1 {
+    color: var(--text-color);
+}
+
+.app-header p {
+    color: var(--secondary-text);
+    text-align: center;
+}
+
+.sidebar {
+    background-color: var(--sidebar-color);
+}
+
+.feature-card {
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+}
+
+h2, h3 {
+    color: var(--text-color);
+}
+
+button {
+    background-color: var(--primary-color);
+}
+
+button:hover {
+    background-color: #4f46e5;
+}
+
+input, select, textarea {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+#answerBox, #summaryBox, #mcqBox, #historyBox {
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+.hidden {
+    display: none;
+}
+.sidebar button {
+    background-color: transparent;
+    color: var(--secondary-text);
+    text-align: left;
+    transition: background-color 0.3s;
+}
+
+.sidebar button:hover {
+    background-color: var(--card-color);
+    color: var(--text-color);
+}
+
+.sidebar button.active {
+    background-color: var(--primary-color);
+    color: white;
+}body.light-mode {
+    --primary-color: #4f46e5;
+    --background-color: #f1f5f9;
+    --card-color: #ffffff;
+    --sidebar-color: #ffffff;
+    --text-color: #1e293b;
+    --secondary-text: #64748b;
+    --border-color: #cbd5e1;
+}
+
+.sidebar h2 {
+    color: var(--text-color);
+}
+
+.welcome-banner {
+    background: linear-gradient(135deg, #312e81, #6366f1);
+    padding: 35px;
+    border-radius: 15px;
+    color: white;
+    margin-bottom: 25px;
+}
+
+.welcome-banner h1 {
+    color: white;
+    text-align: left;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.dashboard-card {
+    background-color: var(--background-color);
+    padding: 25px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    text-align: left;
+    color: var(--text-color);
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+    background-color: var(--background-color);
+}
+
+.card-icon {
+    font-size: 32px;
+}
+
+.dashboard-card p {
+    color: var(--secondary-text);
+}
+
+.app-container {
+    display: flex;
+    flex-direction: row;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+.sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border-radius: 12px;
+    background-color: var(--sidebar-color);
+    box-sizing: border-box;
+    position: sticky;
+    top: 20px;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 20px 25px;
+}
+
+.app-header h1 {
+    margin: 0;
+}
+
+.app-header p {
+    margin: 0;
+}
+
+.drop-zone {
+    border: 2px dashed var(--border-color);
+    background-color: var(--background-color);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 20px;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.drop-zone.drag-over {
+    border-color: var(--primary-color);
+    background-color: var(--card-color);
+}
+
+.upload-icon {
+    font-size: 40px;
+}
+
+#fileName {
+    color: var(--secondary-text);
+    overflow-wrap: anywhere;
+}
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 10px;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+#quizStats {
+    background-color: var(--background-color);
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background-color: var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#progressBar {
+    width: 0%;
+    height: 100%;
+    background-color: var(--primary-color);
+    transition: width 0.4s ease;
+}
+.toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    padding: 15px 25px;
+    border-radius: 10px;
+    background-color: #15803d;
+    color: white;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 1000;
+    max-width: calc(100vw - 50px);
+    box-sizing: border-box;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast.error {
+    background-color: #b91c1c;
+}
+#summaryBox, #answerBox {
+    line-height: 1.8;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+#summaryBox h1,
+#summaryBox h2,
+#summaryBox h3,
+#answerBox h1,
+#answerBox h2,
+#answerBox h3 {
+    color: var(--primary-color);
+    text-align: left;
+    margin-top: 25px;
+    margin-bottom: 12px;
+}
+
+#summaryBox li,
+#answerBox li {
+    margin-bottom: 10px;
+}
+
+#summaryBox hr,
+#answerBox hr {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 25px 0;
+}
+
+#summaryBox pre,
+#answerBox pre {
+    overflow-x: auto;
+    white-space: pre;
+}
+.source-reference {
+    background-color: var(--card-color);
+    border-left: 4px solid var(--primary-color);
+    padding: 12px 15px;
+    border-radius: 6px;
+    color: var(--secondary-text);
+    margin-top: 25px;
+    font-size: 14px;
+}
+.history-answer {
+    line-height: 1.8;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.history-answer h1,
+.history-answer h2,
+.history-answer h3 {
+    color: var(--primary-color);
+    text-align: left;
+}
+
+.history-answer li {
+    margin-bottom: 8px;
+}
+
+.history-answer pre {
+    overflow-x: auto;
+    white-space: pre;
+}
+#answerBox table,
+#summaryBox table,
+.history-answer table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+#answerBox th, #answerBox td,
+#summaryBox th, #summaryBox td,
+.history-answer th, .history-answer td {
+    border: 1px solid var(--border-color);
+    padding: 12px;
+    text-align: left;
+}
+
+#answerBox th,
+#summaryBox th,
+.history-answer th {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+#answerBox tr:hover,
+#summaryBox tr:hover,
+.history-answer tr:hover {
+    background-color: var(--card-color);
+}
+@media (max-width: 768px) {
+
+    body {
+        margin: 10px auto;
+        padding: 12px;
+    }
+
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        box-sizing: border-box;
+        position : static;
+    }
+
+    .main-content {
+        width: 100%;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-banner {
+        padding: 20px;
+    }
+
+    .feature-card {
+        padding: 15px;
+    }
+
+    input, select, textarea {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+}

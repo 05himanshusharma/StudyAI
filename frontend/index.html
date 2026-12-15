@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyAI - AI Study Assistant</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.0/katex.min.css">
+</head>
+
+<body>
+
+    <!-- Application Header -->
+<header class="app-header">
+
+    <h1>StudyAI</h1>
+
+    <p>Your intelligent learning companion</p>
+
+    <button id="themeBtn">☀ Light Mode</button>
+
+</header>
+ 
+    <div class="app-container">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <h2>Workspace</h2>
+
+        <button id="nav-dashboard" class="active"
+    onclick="showSection('dashboard')">Dashboard</button>
+
+<button id="nav-ask"
+    onclick="showSection('ask')">Ask AI</button>
+
+<button id="nav-summary"
+    onclick="showSection('summary')">PDF Summary</button>
+
+<button id="nav-mcq"
+    onclick="showSection('mcq')">Practice MCQs</button>
+
+<button id="nav-history"
+    onclick="showSection('history')">Chat History</button>
+        </aside>
+
+        <!-- Main Content -->
+
+        <main class="main-content">
+
+<section id="dashboardSection" class="feature-card">
+
+    <div class="welcome-banner">
+
+        <h1>Study smarter with AI</h1>
+
+        <p>Upload, understand, revise and practice
+           your study material in one place.</p>
+
+    </div>
+
+    <h2>Explore your workspace</h2>
+
+    <div class="dashboard-grid">
+
+        <button class="dashboard-card"
+                onclick="showSection('ask')">
+            <span class="card-icon">💬</span>
+            <h3>Ask AI</h3>
+            <p>Clear your doubts instantly.</p>
+        </button>
+
+        <button class="dashboard-card"
+                onclick="showSection('summary')">
+            <span class="card-icon">📚</span>
+            <h3>PDF Summary</h3>
+            <p>Revise important concepts.</p>
+        </button>
+
+        <button class="dashboard-card"
+                onclick="showSection('mcq')">
+            <span class="card-icon">🧠</span>
+            <h3>Practice MCQs</h3>
+            <p>Test your knowledge.</p>
+        </button>
+
+        <button class="dashboard-card"
+                onclick="showSection('history')">
+            <span class="card-icon">🕒</span>
+            <h3>Chat History</h3>
+            <p>Revisit previous conversations.</p>
+        </button>
+
+    </div>
+
+</section>
+
+
+            <!-- PDF Upload Section -->
+
+           
+<section class="feature-card" id="uploadSection">
+
+    <h2>Upload Study Material</h2>
+
+    <div id="dropZone" class="drop-zone">
+
+        <span class="upload-icon">📁</span>
+
+        <h3>Drag & Drop your PDF here</h3>
+
+        <p>or choose a file from your computer</p>
+
+        <input type="file" id="pdfFile" accept=".pdf">
+
+        <p id="fileName">No file selected</p>
+
+    </div>
+
+    <button id="uploadBtn">Upload PDF</button>
+
+</section>
+
+
+            <!-- Document Selection Section -->
+
+            <section class="feature-card" id="documentSection">
+
+                <h2>Select Document</h2>
+
+                <select id="documentSelect">
+                    <option value="">Select a PDF</option>
+                </select>
+
+                <button id="deleteBtn">Delete Document</button>
+
+            </section>
+
+            <!-- Question Answering Section -->
+
+            <section class="feature-card" id="askSection">
+
+                <h2>Ask a Question</h2>
+
+                <textarea id="questionInput"
+                    placeholder="Ask a question about your PDF..."
+                    rows="4"></textarea>
+
+                <button id="askBtn">Ask AI</button>
+
+                <h3>AI Answer</h3>
+                <button id="copyBtn">📋 Copy Answer</button>
+
+                <div id="answerBox">
+                    Your answer will appear here.
+                </div>
+
+            </section>
+
+            <!-- PDF Summarization Section -->
+
+            <section class="feature-card" id="summarySection">
+
+                <h2>PDF Summary</h2>
+
+                <button id="summaryBtn">Generate Summary</button>
+
+                <div id="summaryBox">
+                    Your PDF summary will appear here.
+                </div>
+
+            </section>
+
+            <!-- MCQ Generation Section -->
+
+            <section class="feature-card" id="mcqSection">
+
+                <h2>Practice MCQs</h2>
+
+                <label for="numQuestions">
+                    Number of Questions:
+                </label>
+
+                <input type="number" id="numQuestions"
+                    min="1" max="10" value="5">
+
+                <button id="mcqBtn">Generate MCQs</button>
+                <div id="quizStats" class="hidden">
+
+    <h3 id="scoreText">Score: 0/0</h3>
+
+    <p id="progressText">Attempted: 0/0</p>
+
+    <div class="progress-track">
+
+        <div id="progressBar"></div>
+
+    </div>
+
+</div>
+
+                <div id="mcqBox"></div>
+
+            </section>
+
+            <!-- Chat History Section -->
+
+            <section class="feature-card" id="historySection">
+
+                <h2>Chat History</h2>
+
+                <button id="historyBtn">View History</button>
+
+                <div id="historyBox"></div>
+
+            </section>
+
+        </main>
+
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+
+   
+<script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.0/katex.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.19.0/contrib/auto-render.min.js"></script>
+
+<script src="script.js"></script>
+
+
+</body>
+
+</html>
