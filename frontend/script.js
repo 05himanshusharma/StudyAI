@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = window.location.origin;
 
 console.log("AI Study Assistant frontend is running!");
 

@@ -1,3 +1,6 @@
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+from pathlib import Path
 from fastapi.middleware.cors import CORSMiddleware
 from database import get_chats 
 from embedding_demo import (
@@ -25,9 +28,18 @@ app.add_middleware(
 )
 
 
+BASE_DIR = Path(__file__).resolve().parent
+FRONTEND_DIR = BASE_DIR / "frontend"
+
+app.mount(
+    "/static",
+    StaticFiles(directory=FRONTEND_DIR),
+    name="static"
+)
+
 @app.get("/")
 def home():
-    return {"message": "AI Study Assistant is running!"}
+     return FileResponse(FRONTEND_DIR / "index.html")
 
 
 @app.post("/upload-pdf")

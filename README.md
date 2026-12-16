@@ -115,10 +115,17 @@ Configure your Gemini API key privately.
 python -m uvicorn main:app --reload
 ```
 
-### 6. Start the frontend
+### 6. Open the application
 
-Open frontend/index.html using VS Code Live Server
-on port 5500.
+Visit http://127.0.0.1:8000 in your browser.
+
+FastAPI serves both the frontend and backend.
+No separate frontend server is required.
+
+### 7. API Documentation
+
+Visit http://127.0.0.1:8000/docs to explore
+and test the backend API endpoints.
 
 ## Current Limitations
 
