@@ -143,3 +143,25 @@ and test the backend API endpoints.
 - Document-specific chat history
 - Cloud deployment
 - Improved retrieval accuracy
+## Application Screenshots
+
+### 1. Dark Mode Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### 2. AI-Powered Question Answering
+![Ask AI](screenshots/ask-ai.png)
+
+### 3. Source Page References
+![Source References](screenshots/source-references.png)
+
+### 4. PDF Summarization
+![Summary](screenshots/summary.png)
+
+### 5. Mathematical Equation Rendering
+![Math Rendering](screenshots/math-rendering.png)
+
+### 6. Interactive MCQ Quiz
+![Quiz](screenshots/quiz.png)
+
+### 7. Light Mode Dashboard
+![Light Mode](screenshots/light-mode.png)
