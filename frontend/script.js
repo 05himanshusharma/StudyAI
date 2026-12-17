@@ -216,7 +216,8 @@ summaryBtn.disabled = true;
             },
 
             body: JSON.stringify({
-                document_id: documentId
+                document_id: documentId,
+                mode: document.getElementById("summaryMode").value
             })
         });
 

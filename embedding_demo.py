@@ -1,16 +1,17 @@
+from local_llm import generate_local_text
 import json
 import uuid
 import os
 from dotenv import load_dotenv
-from google import genai
+
 import chromadb
 
 from database import save_chat
 load_dotenv()
 
-api_key = os.getenv("GEMINI_API_KEY")
 
-gemini_client = genai.Client(api_key=api_key)
+
+
 from pypdf import PdfReader
 from sentence_transformers import SentenceTransformer
 from text_chunker import split_text
@@ -140,18 +141,12 @@ def generate_answer(question,document_id):
     """
 
     # Generate AI answer
-    response = gemini_client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=prompt
-    )
+    answer = generate_local_text(prompt, 200)
 
-    # Save chat history
-    save_chat(question, response.text)
-
-    # Return answer and sources
+    save_chat(question, answer)
     return {
-        "answer": response.text,
-        "sources": retrieved_page_numbers
+    "answer": answer,
+    "sources": retrieved_page_numbers
     }
    
 def get_documents():
@@ -212,15 +207,42 @@ def get_document_chunks(document_id):
 
     # Return only the sorted text
     return [item[1] for item in paired_chunks]
+def select_summary_chunks(chunks, max_chunks=16):
 
-def summarize_document(document_id):
+    if len(chunks) <= max_chunks:
+        return chunks
+
+    selected_chunks = []
+
+    for i in range(max_chunks):
+
+        index = i * (len(chunks) - 1) // (max_chunks - 1)
+
+        selected_chunks.append(chunks[index])
+
+    return selected_chunks
+def summarize_document(document_id, mode="full"):
 
     chunks = get_document_chunks(document_id)
 
     if not chunks:
         return {"summary": "Document not found."}
+    total_chunks = len(chunks)
 
-    batch_size = 20
+    if mode == "quick":
+        chunks = select_summary_chunks(chunks)
+
+    processed_chunks = len(chunks)
+
+    summary_prefix = ""
+
+    if processed_chunks < total_chunks:
+        summary_prefix = (
+            f"Quick summary based on {processed_chunks} "
+            f"of {total_chunks} chunks. "
+            "Some topics may be omitted.\n\n"
+        )
+    batch_size = 8
     partial_summaries = []
 
     for i in range(0, len(chunks), batch_size):
@@ -239,14 +261,19 @@ def summarize_document(document_id):
         {context}
         """
 
-        response = gemini_client.models.generate_content(
-            model="gemini-3.5-flash-lite",
-            contents=prompt
-        )
+        partial_summary = generate_local_text(prompt, 200)
 
-        partial_summaries.append(response.text)
+        partial_summaries.append(partial_summary)
+    if len(partial_summaries) == 1:
 
-    
+                return {
+            "summary": summary_prefix + partial_summaries[0],
+            "total_chunks": total_chunks,
+            "processed_chunks": processed_chunks,
+            "total_batches": 1,
+            "mode": mode
+        }
+
     combined_summary = "\n\n".join(partial_summaries)
 
     final_prompt = f"""
@@ -267,15 +294,14 @@ def summarize_document(document_id):
     {combined_summary}
     """
 
-    final_response = gemini_client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=final_prompt
-    )
+    final_summary = generate_local_text(final_prompt, 400)
 
     return {
-        "summary": final_response.text,
-        "total_chunks": len(chunks),
-        "total_batches": len(partial_summaries)
+        "summary": final_summary,
+        "total_chunks": total_chunks,
+        "processed_chunks": processed_chunks,
+        "total_batches": len(partial_summaries),
+        "mode": mode
     }
 def generate_mcqs(document_id, num_questions):
 
@@ -284,50 +310,56 @@ def generate_mcqs(document_id, num_questions):
     if not chunks:
         return {"message": "Document not found."}
 
-    context = "\n\n".join(chunks[:30])
+    context = "\n\n".join(chunks[:10])
 
     prompt = f"""
     You are an AI study assistant.
 
     Generate exactly {num_questions} multiple-choice
-    questions using the provided study material.
+    questions from the provided study material.
 
-    Follow these rules:
-
+    Rules:
     1. Each question must have four options.
-    2. Each question must have only one correct answer.
-    3. Provide a short explanation for each answer.
+    2. Only one option must be correct.
+    3. Provide a short explanation.
     4. Avoid duplicate questions.
     5. Use only the provided study material.
     6. Return only a valid JSON array.
 
-    Each question must contain these fields:
-    - question
-    - options
-    - correct_answer
-    - explanation
+    Follow this JSON structure:
 
-    The correct_answer must exactly match one option.
+    [
+        {{
+            "question": "Your question",
+            "options": ["Option A", "Option B", "Option C", "Option D"],
+            "correct_answer": "Option A",
+            "explanation": "Explanation"
+        }}
+    ]
 
     Study material:
     {context}
     """
-    response = gemini_client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=prompt,
-        config={
-            "response_mime_type": "application/json"
-        }
+
+    response = generate_local_text(
+        prompt,
+        max_tokens=num_questions * 160 + 100
     )
+    print("\nRaw MCQ Response:")
+    print(repr(response))
+    
 
     try:
-        mcqs = json.loads(response.text)
+        mcqs = json.loads(response.strip())
 
     except (json.JSONDecodeError, TypeError):
-        raise ValueError("Gemini returned invalid JSON")
+        raise ValueError("Local LLM returned invalid JSON")
 
     if not isinstance(mcqs, list) or not mcqs:
         raise ValueError("Invalid MCQ format")
+
+    if len(mcqs) != num_questions:
+        raise ValueError("Incorrect number of MCQs generated")
 
     for mcq in mcqs:
 

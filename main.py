@@ -1,3 +1,10 @@
+from typing import Literal
+import os
+import secrets
+
+from dotenv import load_dotenv
+from fastapi import Depends
+from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pathlib import Path
@@ -16,7 +23,39 @@ from fastapi import FastAPI, UploadFile, File, HTTPException
 from pypdf import PdfReader
 from io import BytesIO
 
-app = FastAPI()
+load_dotenv()
+
+DEMO_USERNAME = os.getenv("DEMO_USERNAME")
+DEMO_PASSWORD = os.getenv("DEMO_PASSWORD")
+
+if not DEMO_USERNAME or not DEMO_PASSWORD:
+    raise RuntimeError("Demo credentials are missing")
+
+security = HTTPBasic()
+
+
+def verify_login(
+    credentials: HTTPBasicCredentials = Depends(security)
+):
+    correct_username = secrets.compare_digest(
+        credentials.username.encode("utf-8"),
+        DEMO_USERNAME.encode("utf-8")
+    )
+
+    correct_password = secrets.compare_digest(
+        credentials.password.encode("utf-8"),
+        DEMO_PASSWORD.encode("utf-8")
+    )
+
+    if not (correct_username and correct_password):
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid username or password",
+            headers={"WWW-Authenticate": "Basic"}
+        )
+
+
+app = FastAPI(dependencies=[Depends(verify_login)])
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -132,11 +171,15 @@ def chat_history():
     ]
 class SummaryRequest(BaseModel):
     document_id: str
+    mode: Literal["quick", "full"] = "full"
     
 @app.post("/summarize")
 def summarize(request: SummaryRequest):
 
-    result = summarize_document(request.document_id)
+    result = summarize_document(
+        request.document_id,
+        request.mode
+    )
 
     return result
 class MCQRequest(BaseModel):
